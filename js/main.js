@@ -261,6 +261,7 @@
         const projectDetailTitle = document.getElementById('project-detail-title');
         const projectDetailBodyTitle = document.getElementById('project-detail-body-title');
         const projectDetailPeriod = document.getElementById('project-detail-period');
+        const projectDetailIntro = document.getElementById('project-detail-intro');
         const projectDetailMetadata = document.getElementById('project-detail-metadata');
         const projectDetailCategory = document.getElementById('project-detail-category');
         const projectDetailPlatform = document.getElementById('project-detail-platform');
@@ -433,8 +434,14 @@
             projectDetailPeriod.hidden = !template.dataset.period;
             projectDetailTags.hidden = false;
             projectDetailTags.replaceChildren(renderProjectTags(template.dataset.tags || ''));
-            projectDetailContent.innerHTML = '';
-            projectDetailContent.appendChild(template.content.cloneNode(true));
+            const content = template.content.cloneNode(true);
+            const intro = content.querySelector('.project-intro');
+            projectDetailIntro.replaceChildren();
+            if (intro) projectDetailIntro.append(intro);
+
+            const metadataAnchor = content.querySelector('[data-project-metadata-after]') || projectDetailIntro;
+            metadataAnchor.after(projectDetailMetadata);
+            projectDetailContent.replaceChildren(content);
             hydrateProjectContent();
             setProjectBackLabels('돌아가기');
             return true;
@@ -447,6 +454,7 @@
             const title = source.querySelector('.panel-title')?.textContent.trim() || '핵심 경험 상세';
             projectDetailTitle.textContent = title;
             projectDetailBodyTitle.textContent = title;
+            projectDetailIntro.replaceChildren();
             projectDetailMetadata.hidden = true;
             projectDetailPeriod.hidden = true;
             projectDetailTags.hidden = true;
