@@ -1025,7 +1025,7 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
                             <h1 id="project-detail-body-title" class="project-detail-body-title"></h1>
                         </div>
                         <div id="project-detail-intro"></div>
-                        <dl id="project-detail-metadata" class="project-detail-metadata">
+                        <dl id="project-detail-metadata" class="project-detail-metadata" aria-label="프로젝트 개요">
                             <div><dt>분류</dt><dd id="project-detail-category"></dd></div>
                             <div><dt>플랫폼</dt><dd id="project-detail-platform"></dd></div>
                             <div hidden><dt>개발 인원</dt><dd id="project-detail-team-size"></dd></div>
@@ -1051,14 +1051,14 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
         <div class="project-intro">
             <span class="project-intro-quote project-intro-quote-open" aria-hidden="true">“</span>
             <h2>비염으로 사람을 웃길 수 있을까?</h2>
-            <p>친구에게 게임 화면을 공유하던 중, 마우스를 잡은 채 재채기를 하고 말았습니다. 연속된 재채기로 인해 화면이 오랫동안 흔들리자, 제 방은 친구들의 웃음 소리로 가득찼습니다.</p>
-            <p>에취어흐는 이 우연에서 시작한 데스크톱 앱입니다. 마이크를 통해 들어온 소리를 YAMNet로 분류하여 재채기를 감지하고, 스테레오 입력 방향을 계산하여 화면 전체에 흔들리는 효과를 줍니다.</p>
-            <span class="project-intro-quote project-intro-quote-close" aria-hidden="true">”</span>
+            <div class="project-intro-copy">
+                <p>친구에게 게임 화면을 공유하던 중, 마우스를 잡은 채 재채기를 하고 말았습니다. 연속된 재채기로 인해 화면이 오랫동안 흔들리자, 제 방은 친구들의 웃음 소리로 가득찼습니다.</p>
+                <p>에취어흐는 이 우연에서 시작한 데스크톱 앱입니다. 마이크를 통해 들어온 소리를 YAMNet로 분류하여 재채기를 감지하고, 스테레오 입력 방향을 계산하여 화면 전체에 흔들리는 효과를 줍니다.</p>
+            </div>
+            <span class="project-intro-quote project-intro-quote-close" aria-hidden="true">“</span>
         </div>
 
-        <h2 data-project-metadata-after>프로젝트 개요</h2>
-
-        <h3>동작 구조</h3>
+        <h2>동작 구조</h2>
         <div class="panelbox">
             <div class="mermaid">
 %%{init: {"themeVariables": {"fontSize": "20px"}}}%%
@@ -1094,6 +1094,7 @@ flowchart TB
 
         <h2>개발 과정</h2>
             <h3>목표 설정</h3>
+            <h4>재채기 했다고 계정이 정지되면 억울하니까</h4>
             <p>초기 목표로는 마우스의 위치를 수정하여 인게임 화면을 직접 흔들려고 했으나, 온라인 게임에서 마우스 입력을 인위적으로 조작하는 것은 계정 제재 위험이 있었습니다. 때문에 실제 입력에는 개입하지 않고, 오직 화면 전체를 흔드는 것을 목표로 하였습니다.</p>
 
             <h3>프로젝트 설계</h3>

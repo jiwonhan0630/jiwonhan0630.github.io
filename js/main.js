@@ -438,9 +438,6 @@
             const intro = content.querySelector('.project-intro');
             projectDetailIntro.replaceChildren();
             if (intro) projectDetailIntro.append(intro);
-
-            const metadataAnchor = content.querySelector('[data-project-metadata-after]') || projectDetailIntro;
-            metadataAnchor.after(projectDetailMetadata);
             projectDetailContent.replaceChildren(content);
             hydrateProjectContent();
             setProjectBackLabels('돌아가기');
