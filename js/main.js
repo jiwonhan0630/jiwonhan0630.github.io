@@ -355,11 +355,15 @@
             return { type: 'top', scrollTop: 0 };
         }
 
-        function applyScrollIntent(intent) {
-            const scrollTop = intent.type === 'restore' ? intent.scrollTop : 0;
+        function applyScrollIntent(intent, target = null) {
             if (restoreScrollFrame !== null) window.cancelAnimationFrame(restoreScrollFrame);
             restoreScrollFrame = window.requestAnimationFrame(() => {
                 restoreScrollFrame = null;
+                let scrollTop = intent.type === 'restore' ? intent.scrollTop : 0;
+                if (target && intent.type !== 'restore') {
+                    const headerHeight = mobileMenuMedia.matches ? sidebar.offsetHeight : 0;
+                    scrollTop = window.scrollY + target.getBoundingClientRect().top - headerHeight;
+                }
                 window.scrollTo({ top: scrollTop, behavior: 'auto' });
             });
         }
@@ -466,12 +470,14 @@
         }
 
         function renderTabRoute(route, event, scrollIntent) {
+            const historySection = route.id === 'history' ? document.getElementById('history') : null;
+            const tabId = historySection ? 'about' : route.id;
             document.body.classList.remove('project-detail-open');
             projectDetail.hidden = true;
             projectDetail.classList.remove('active');
 
             document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.toggle('active', content.id === route.id);
+                content.classList.toggle('active', content.id === tabId);
             });
             document.querySelectorAll('.nav-tabs li button').forEach(button => {
                 button.classList.toggle('active', button.dataset.tab === route.id);
@@ -479,7 +485,8 @@
                 else button.removeAttribute('aria-current');
             });
 
-            const pageTitle = document.querySelector(`#${route.id} h1`)?.textContent.replace(/\s+/g, ' ').trim() || '소개';
+            const pageHeading = historySection?.querySelector('h2') ?? document.querySelector(`#${tabId} h1`);
+            const pageTitle = pageHeading?.textContent.replace(/\s+/g, ' ').trim() || '소개';
             document.title = `${pageTitle} | Jiwon Han Portfolio`;
             if (event?.type !== 'initial' && typeof gtag === 'function') {
                 gtag('event', 'page_view', {
@@ -487,7 +494,7 @@
                     page_location: location.href
                 });
             }
-            applyScrollIntent(scrollIntent);
+            applyScrollIntent(scrollIntent, historySection);
         }
 
         function renderProjectRoute(route, scrollIntent) {

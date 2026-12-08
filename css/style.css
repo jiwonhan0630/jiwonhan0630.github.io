@@ -975,7 +975,6 @@
 }
 
 /* 이력 목록은 박스 대신 구분선과 여백으로 정리합니다. */
-.history-list { padding-top: 0; border-top: 0; }
 .history-list > section {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -987,7 +986,7 @@
 .history-list > section:last-child { border-bottom: 0; }
 .history-list > hr { display: none; }
 .history-list .sectionbox-header { margin-bottom: 0; }
-.history-list h2 { margin: 0; font-size: 2rem; letter-spacing: -0.055em; line-height: 1.3; }
+.history-list h3 { margin: 0; padding-inline-start: 1rem; color: var(--color-text-primary); font-size: 2rem; letter-spacing: -0.055em; line-height: 1.3; }
 .history-list .panelbox { margin: 0; padding: 0; background: transparent; border: 0; }
 .history-list .timeline-entry-header { flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
 .history-list .timeline-entry-title { font-size: 1.35rem; letter-spacing: -0.035em; }
@@ -1515,8 +1514,8 @@
     .floating-highlights-toc { --toc-arrow-width: 24px; }
 }
 
-/* 소개에서는 성과를 먼저 살펴보고 대표 프로젝트로 이어집니다. */
-.about-achievements, .about-featured-projects {
+/* 소개의 이력, 성과, 대표 프로젝트에 공통 여백을 적용합니다. */
+.about-history, .about-achievements, .about-featured-projects {
     padding: 3.5rem 0;
 }
 .about-showcase-heading { margin-bottom: 2rem; }
@@ -1629,8 +1628,8 @@
     background: var(--color-border-button-inactive);
     transform: translateX(-50%);
 }
-#about .about-achievements, #about .about-featured-projects, #about .about-principles, #highlights > .sectionbox { position: relative; }
-#about .about-achievements::before, #about .about-featured-projects::before, #about .about-principles::before, #highlights > .sectionbox::before {
+#about .about-history, #about .about-achievements, #about .about-featured-projects, #about .about-principles, #highlights > .sectionbox { position: relative; }
+#about .about-history::before, #about .about-achievements::before, #about .about-featured-projects::before, #about .about-principles::before, #highlights > .sectionbox::before {
     content: "";
     position: absolute;
     top: 0;
@@ -1652,5 +1651,5 @@
     #about .featured-project-latest .main-text { font-size: 1.8rem; }
 }
 @media screen and (max-width: 640px) {
-    .about-achievements, .about-featured-projects { padding: 2.5rem 0; }
+    .about-history, .about-achievements, .about-featured-projects { padding: 2.5rem 0; }
 }
