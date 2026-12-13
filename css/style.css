@@ -833,7 +833,6 @@
             flex-wrap: wrap;
             gap: 1rem;
         }
-        .project-notice-nav > .next-tab-btn { margin-left: auto; }
         .project-notice-nav > span {
             font-size: 0.85rem;
             color: var(--color-text-secondary);
@@ -1593,6 +1592,9 @@
 }
 .achievement-summary { min-width: 0; }
 .achievement-summary strong { display: block; font-size: 1.15rem; line-height: 1.5; letter-spacing: -0.035em; }
+@media screen and (min-width: 1025px) {
+    .achievement-summary strong { font-size: 1.3rem; }
+}
 .achievement-summary > span { display: block; margin-top: 0.4rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; }
 .achievement-content { padding: 2rem 1.5rem; border-top: 1px solid var(--color-border-button-inactive); }
 .achievement-content .achievement-pitch {

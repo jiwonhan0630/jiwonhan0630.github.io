@@ -254,7 +254,7 @@
         }
 
         // 탭 및 프로젝트 상세 라우팅 (예: #/projects, #/projects/projectpz)
-        const TAB_IDS = ['about', 'highlights', 'projects', 'history'];
+        const TAB_IDS = ['about', 'highlights', 'projects'];
         const PROJECT_ROUTE_NAME = 'projects';
         const HIGHLIGHT_ROUTE_NAME = 'highlight';
         const projectDetail = document.getElementById('project-detail');
@@ -271,6 +271,7 @@
         const projectBackButtons = document.querySelectorAll('[data-project-back]');
         let lastRenderedRoute = null;
         let restoreScrollFrame = null;
+        let scheduleAboutTocUpdate = () => {};
         let scheduleHighlightsTocUpdate = () => {};
         let scheduleProjectDetailTocUpdate = () => {};
         let projectDetailTocController = null;
@@ -314,6 +315,8 @@
                 return { type: 'tab', id: 'projects' };
             }
 
+            if (rawHash === 'history') return { type: 'tab', id: 'about', scrollTargetId: 'history' };
+
             return {
                 type: 'tab',
                 id: TAB_IDS.includes(rawHash) ? rawHash : 'about'
@@ -322,7 +325,7 @@
 
         function routeKey(route) {
             if (route.type === 'project') return buildProjectHash(route.projectId, route.elementId);
-            return `#/${route.id}`;
+            return `#/${route.scrollTargetId || route.id}`;
         }
 
         function getHistoryState() {
@@ -470,14 +473,12 @@
         }
 
         function renderTabRoute(route, event, scrollIntent) {
-            const historySection = route.id === 'history' ? document.getElementById('history') : null;
-            const tabId = historySection ? 'about' : route.id;
             document.body.classList.remove('project-detail-open');
             projectDetail.hidden = true;
             projectDetail.classList.remove('active');
 
             document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.toggle('active', content.id === tabId);
+                content.classList.toggle('active', content.id === route.id);
             });
             document.querySelectorAll('.nav-tabs li button').forEach(button => {
                 button.classList.toggle('active', button.dataset.tab === route.id);
@@ -485,7 +486,7 @@
                 else button.removeAttribute('aria-current');
             });
 
-            const pageHeading = historySection?.querySelector('h2') ?? document.querySelector(`#${tabId} h1`);
+            const pageHeading = document.querySelector(`#${route.id} h1`);
             const pageTitle = pageHeading?.textContent.replace(/\s+/g, ' ').trim() || '소개';
             document.title = `${pageTitle} | Jiwon Han Portfolio`;
             if (event?.type !== 'initial' && typeof gtag === 'function') {
@@ -494,7 +495,8 @@
                     page_location: location.href
                 });
             }
-            applyScrollIntent(scrollIntent, historySection);
+            const scrollTarget = route.scrollTargetId ? document.getElementById(route.scrollTargetId) : null;
+            applyScrollIntent(scrollIntent, scrollTarget);
         }
 
         function renderProjectRoute(route, scrollIntent) {
@@ -522,6 +524,7 @@
             if (route.type === 'project') renderProjectRoute(route, scrollIntent);
             else renderTabRoute(route, event, scrollIntent);
             lastRenderedRoute = route;
+            scheduleAboutTocUpdate();
             scheduleHighlightsTocUpdate();
             scheduleProjectDetailTocUpdate();
         }
@@ -606,6 +609,7 @@
             sidebar.classList.toggle('mobile-menu-open', open);
             mobileMenuToggle.setAttribute('aria-expanded', String(open));
             mobileMenuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+            scheduleAboutTocUpdate();
             scheduleHighlightsTocUpdate();
         }
 
@@ -856,6 +860,26 @@
             return { setHeadings, scrollToHeading, scheduleUpdate };
         }
 
+        function buildAboutToc() {
+            const about = document.getElementById('about');
+            const lastStatement = about.querySelector('.about-statement-accent');
+            const headings = Array.from(about.querySelectorAll(
+                ':scope > section[aria-labelledby] h2, :scope > .about-skills > .sectionbox-header > h2'
+            ));
+            const controller = createStickyToc({
+                className: 'floating-highlights-toc',
+                ariaLabel: '소개 목차',
+                getHeadings: () => headings,
+                getHeaderTop: () => mobileMenuMedia.matches ? sidebar.getBoundingClientRect().height : 0,
+                isEnabled: () => about.classList.contains('active')
+                    && !(mobileMenuMedia.matches && sidebar.classList.contains('mobile-menu-open')),
+                shouldShow: (_headings, headerTop) => lastStatement.getBoundingClientRect().bottom <= headerTop,
+                observeElements: [sidebar, about, lastStatement]
+            });
+            controller.setHeadings(headings);
+            scheduleAboutTocUpdate = controller.scheduleUpdate;
+        }
+
         function buildHighlightsToc() {
             const highlights = document.getElementById('highlights');
             const toc = highlights.querySelector('.highlights-toc');
@@ -925,6 +949,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             populateProjectListTags();
+            buildAboutToc();
             buildHighlightsToc();
             buildTroubleTimelines();
             renderMermaidDiagrams();
