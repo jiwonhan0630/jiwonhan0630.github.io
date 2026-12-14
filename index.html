@@ -164,7 +164,7 @@
                         <details class="achievement">
                             <summary>
                                 <span class="achievement-key">최적화</span>
-                                <span class="achievement-summary"><strong>약 7분을 14초로, 인게임 로딩 시간 96% 단축</strong></span>
+                                <span class="achievement-summary"><strong>6분을 14초로, 인게임 로딩 시간 96% 단축</strong></span>
                             </summary>
                             <div class="achievement-content">
                                 <h3 class="achievement-pitch">인게임 최대 로딩 시간</h3>
@@ -840,75 +840,102 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
             <!-- Tab: Projects (참여 프로젝트 목록) -->
             <section id="projects" class="tab-content">
                 <h1>프로젝트 목록</h1>
-                <p class="inline-no-margin">참여한 프로젝트의 담당 업무와 상세 내용을 정리하였습니다. 하단에는 사이드 프로젝트를 정리하였습니다.</p>
+                <p class="inline-no-margin">출시작과 참여 프로젝트의 담당 업무와 상세 내용을 정리하였습니다. 하단에는 사이드 프로젝트를 정리하였습니다.</p>
                 <hr>
                 
-                <div class="project-list">
-                    <button type="button" class="project-card" data-project-id="projectmg">
-                        <div class="project-card-content">
-                            <div>
-                                <div class="main-text">Project MG</div>
-                                <div class="sub-text">2D 핸드 트래킹 탄막 게임 • PC</div>
-                            </div>
-                            <div class="sub-text project-card-period">2026</div>
-                        </div>
-                        <div class="icon-container">
-                            <span class="project-list-arrow" aria-hidden="true">↗</span>
-                        </div>
-                    </button>
+                <div class="sectionbox">
+                    <div class="sectionbox-header">
+                        <h3>출시작</h3>
+                    </div>
 
-                    <button type="button" class="project-card" data-project-id="projectpz">
-                        <div class="project-card-content">
-                            <div>
-                                <div class="main-text">Project PZ</div>
-                                <div class="sub-text">3D 실시간 턴제 전략 게임 • PC/Mobile(Android·iOS)</div>
+                    <div class="project-list">
+                        <button type="button" class="project-card" data-project-id="projecti">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">IPIA : Heal The Forest</div>
+                                    <div class="sub-text">3D 횡스크롤 슈팅 플랫포머 게임 PC</div>
+                                </div>
+                                <div class="sub-text project-card-period">2022</div>
                             </div>
-                            <div class="sub-text project-card-period">2024 - 2025</div>
-                        </div>
-                        <div class="icon-container">
-                            <span class="project-list-arrow" aria-hidden="true">↗</span>
-                        </div>
-                    </button>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
 
-                    <button type="button" class="project-card" data-project-id="projectc">
-                        <div class="project-card-content">
-                            <div>
-                                <div class="main-text">Project C</div>
-                                <div class="sub-text">3D 실시간 산업 데이터 기반 게이미피케이션 게임 • PC/Mobile(Android·iOS)</div>
-                            </div>
-                            <div class="sub-text project-card-period">2022 - 2024</div>
-                        </div>
-                        <div class="icon-container">
-                            <span class="project-list-arrow" aria-hidden="true">↗</span>
-                        </div>
-                    </button>                    
-                    
-                    <button type="button" class="project-card" data-project-id="projectwd">
-                        <div class="project-card-content">
-                            <div>
-                                <div class="main-text">Project WD</div>
-                                <div class="sub-text">2D 캐주얼 워드 퍼즐 게임 • Mobile(Android)</div>
-                            </div>
-                            <div class="sub-text project-card-period">2024</div>
-                        </div>
-                        <div class="icon-container">
-                            <span class="project-list-arrow" aria-hidden="true">↗</span>
-                        </div>
-                    </button>
+                <div class="sectionbox">
+                    <div class="sectionbox-header">
+                        <h3>참여 프로젝트</h3>
+                    </div>
 
-                    <button type="button" class="project-card" data-project-id="suwon_museum">
-                        <div class="project-card-content">
-                            <div>
-                                <div class="main-text">수원시 박물관 도슨트 시스템</div>
-                                <div class="sub-text">2D 수원시 박물관 도슨트 애플리케이션 • Mobile(Android·iOS)</div>
+                    <div class="project-list">
+                        <button type="button" class="project-card" data-project-id="projectmg">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">Project MG</div>
+                                    <div class="sub-text">2D 핸드 트래킹 탄막 게임 PC</div>
+                                </div>
+                                <div class="sub-text project-card-period">2026</div>
                             </div>
-                            <div class="sub-text project-card-period">2022</div>
-                        </div>
-                        <div class="icon-container">
-                            <span class="project-list-arrow" aria-hidden="true">↗</span>
-                        </div>
-                    </button>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
 
+                        <button type="button" class="project-card" data-project-id="projectpz">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">Project PZ</div>
+                                    <div class="sub-text">3D 실시간 턴제 전략 게임 PC/Mobile(Android·iOS)</div>
+                                </div>
+                                <div class="sub-text project-card-period">2024 - 2025</div>
+                            </div>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="project-card" data-project-id="projectc">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">Project C</div>
+                                    <div class="sub-text">3D 실시간 산업 데이터 기반 게이미피케이션 게임 PC/Mobile(Android·iOS)</div>
+                                </div>
+                                <div class="sub-text project-card-period">2022 - 2024</div>
+                            </div>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="project-card" data-project-id="projectwd">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">Project WD</div>
+                                    <div class="sub-text">2D 캐주얼 워드 퍼즐 게임 Mobile(Android)</div>
+                                </div>
+                                <div class="sub-text project-card-period">2024</div>
+                            </div>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="project-card" data-project-id="suwon_museum">
+                            <div class="project-card-content">
+                                <div>
+                                    <div class="main-text">수원시 박물관 도슨트 시스템</div>
+                                    <div class="sub-text">2D 수원시 박물관 도슨트 애플리케이션 Mobile(Android·iOS)</div>
+                                </div>
+                                <div class="sub-text project-card-period">2022</div>
+                            </div>
+                            <div class="icon-container">
+                                <span class="project-list-arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+
+                    </div>
                 </div>
 
                 <div class="sectionbox">
@@ -921,7 +948,7 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
                             <div class="project-card-content">
                                 <div>
                                     <div class="main-text">에취어흐</div>
-                                    <div class="sub-text">비염 증상으로 화면을 격렬하게 흔드는 데스크톱 앱 • Windows</div>
+                                    <div class="sub-text">비염 증상으로 화면을 격렬하게 흔드는 데스크톱 앱 Windows</div>
                                 </div>
                                 <div class="sub-text project-card-period">2026</div>
                             </div>
@@ -934,7 +961,7 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
                             <div class="project-card-content">
                                 <div>
                                     <div class="main-text">PDF 병합기</div>
-                                    <div class="sub-text">지원 서류 PDF 병합 유틸리티 • Windows</div>
+                                    <div class="sub-text">지원 서류 PDF 병합 유틸리티 Windows</div>
                                 </div>
                                 <div class="sub-text project-card-period">2026</div>
                             </div>
@@ -947,22 +974,9 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
                             <div class="project-card-content">
                                 <div>
                                     <div class="main-text">게임 화면 영역 오버레이 도구</div>
-                                    <div class="sub-text">실시간 화면 캡처·재배치 유틸리티 • Windows</div>
+                                    <div class="sub-text">실시간 화면 캡처·재배치 유틸리티 Windows</div>
                                 </div>
                                 <div class="sub-text project-card-period">2026</div>
-                            </div>
-                            <div class="icon-container">
-                                <span class="project-list-arrow" aria-hidden="true">↗</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="project-card" data-project-id="projecti">
-                            <div class="project-card-content">
-                                <div>
-                                    <div class="main-text">Project I</div>
-                                    <div class="sub-text">3D 횡스크롤 슈팅 플랫포머 게임 • PC</div>
-                                </div>
-                                <div class="sub-text project-card-period">2022</div>
                             </div>
                             <div class="icon-container">
                                 <span class="project-list-arrow" aria-hidden="true">↗</span>
@@ -973,7 +987,7 @@ private static void SelectBrushTool(VisualElement target) => History.Log("브러
                             <div class="project-card-content">
                                 <div>
                                     <div class="main-text">Project T</div>
-                                    <div class="sub-text">2D 퍼즐 플랫포머 게임 • PC</div>
+                                    <div class="sub-text">2D 퍼즐 플랫포머 게임 PC</div>
                                 </div>
                                 <div class="sub-text project-card-period">2021</div>
                             </div>
@@ -1341,7 +1355,7 @@ flowchart TB
         <div id="project-troubleshoot-target-c"></div>
     </template>
 
-    <template id="temp-projecti" data-team-size="12명" data-category="3D 횡스크롤 슈팅 플랫포머 게임" data-platform="PC" data-title="Project I" data-period="2022" data-tags="UnityEngine,에디터 확장,Cinemachine,Timeline,StateMachineBehaviour,Animator">
+    <template id="temp-projecti" data-team-size="12명" data-category="3D 횡스크롤 슈팅 플랫포머 게임" data-platform="PC" data-title="IPIA : Heal The Forest" data-period="2022" data-tags="UnityEngine,에디터 확장,Cinemachine,Timeline,StateMachineBehaviour,Animator">
         <h2>담당 업무</h2>
         <ul>
             <li>StateMachineBehaviour를 활용한 보스 몬스터 FSM 설계 및 행동 패턴 연동</li>
