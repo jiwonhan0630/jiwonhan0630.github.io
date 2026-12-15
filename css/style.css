@@ -1677,3 +1677,15 @@
 @media screen and (max-width: 640px) {
     .about-history, .about-achievements, .about-featured-projects { padding: 2.5rem 0; }
 }
+
+
+/* IPIA gameplay preview */
+.ipia-gameplay-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 0.75rem;
+}
+.ipia-store-link {
+    overflow-wrap: anywhere;
+}
